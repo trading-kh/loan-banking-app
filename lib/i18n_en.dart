@@ -9,6 +9,7 @@ const Map<String, String> en = {
   '48 ខែ': '48 months',
   '6 ខែ': '6 months',
   '60 ខែ': '60 months',
+  'APK ផ្លូវការ · ដំឡើងបានភ្លាមៗ': 'Official APK · installs instantly',
   'KHQR ពិត': 'Real KHQR',
   'KYC និងព័ត៌មានកម្ចី': 'KYC & loan information',
   'KYC — អត្តសញ្ញាណប័ណ្ណ & លេខទូរស័ព្ទ': 'KYC — ID card & phone number',
@@ -316,6 +317,8 @@ const Map<String, String> en = {
       'Get up to 50% of your salary in advance',
   'ទម្រង់មិនត្រឹមត្រូវ — សូមជ្រើសរើស PNG, JPG ឬ JPEG':
       'Invalid format — please choose PNG, JPG or JPEG',
+  'ទាញយក APK': 'Download APK',
+  'ទាញយកកម្មវិធី Aura សម្រាប់ Android': 'Download Aura for Android',
   'ទាញយកប្រវត្តិប្រតិបត្តិការជា CSV': 'Download transaction history as CSV',
   'ទាមទារការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ':
       'Identity verification required',

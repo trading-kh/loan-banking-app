@@ -3993,6 +3993,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           label: 'បន្តជាមួយ Google',
                           loading: _busy,
                           onPressed: _busy ? null : _signIn),
+                      if (kIsWeb) ...[
+                        const SizedBox(height: 14),
+                        const ApkDownloadBanner(),
+                      ],
                       const SizedBox(height: 26),
                       Row(children: [
                         Expanded(child: Divider(color: context.border)),
@@ -7278,6 +7282,114 @@ class _BorrowersScreenState extends State<BorrowersScreen> {
 }
 
 // ============================================================================
+//  APK DOWNLOAD (Android) — បង្ហាញតែលើ website (web)
+// ============================================================================
+const _apkDownloadUrl =
+    'https://bank-backend-f6ay.onrender.com/download/aura.apk';
+
+Future<void> _downloadAndroidApk(BuildContext context) async {
+  try {
+    final ok = await launchUrl(Uri.parse(_apkDownloadUrl),
+        mode: LaunchMode.externalApplication);
+    if (!ok && context.mounted) {
+      toast(context, 'មិនអាចបើកតំណភ្ជាប់', error: true);
+    }
+  } catch (_) {
+    if (context.mounted) toast(context, 'មិនអាចបើកតំណភ្ជាប់', error: true);
+  }
+}
+
+class ApkDownloadBanner extends StatelessWidget {
+  const ApkDownloadBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _downloadAndroidApk(context),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF0A5A87),
+                Color(0xFF0E7EA8),
+                Color(0xFF12A59A)
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF0E7EA8).withValues(alpha: 0.30),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Row(children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(13),
+                border:
+                    Border.all(color: Colors.white.withValues(alpha: 0.22)),
+              ),
+              child: const Icon(Icons.android_rounded,
+                  color: Colors.white, size: 26),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('ទាញយកកម្មវិធី Aura សម្រាប់ Android',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w800)),
+                  SizedBox(height: 2),
+                  Text('APK ផ្លូវការ · ដំឡើងបានភ្លាមៗ',
+                      style: TextStyle(
+                          color: Color(0xCCFFFFFF), fontSize: 11.5)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(999),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.12),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.download_rounded,
+                    color: Color(0xFF044466), size: 16),
+                SizedBox(width: 4),
+                Text('ទាញយក APK',
+                    style: TextStyle(
+                        color: Color(0xFF044466),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800)),
+              ]),
+            ),
+          ]),
+        ),
+      );
+}
+
+// ============================================================================
 //  HOME
 // ============================================================================
 class HomeScreen extends StatelessWidget {
@@ -7304,6 +7416,10 @@ class HomeScreen extends StatelessWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
                   _header(context),
+                  if (kIsWeb) ...[
+                    const SizedBox(height: 12),
+                    const ApkDownloadBanner(),
+                  ],
                   const SizedBox(height: 16),
                   if (bank.booting && bank.txs.isEmpty)
                     const _HomeSkeleton()
